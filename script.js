@@ -89,6 +89,8 @@ form.addEventListener('submit', async event => {
     });
     if (!response.ok || await response.json() !== requestId) throw new Error('Submission failed');
     submitted = true;
+    if (typeof gtag === 'function') gtag('event', 'generate_lead', {form: 'booking'});
+    if (typeof fbq === 'function') fbq('track', 'Lead');
     const receipt = document.querySelector('#booking-receipt');
     document.querySelector('#booking-receipt-reference').textContent = 'Reference: '+requestId.slice(0,8);
     form.reset();
