@@ -7,13 +7,30 @@ dialog?.querySelector('button').addEventListener('click',()=>dialog.close());
 dialog?.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 dialog?.addEventListener('close',()=>opener?.focus());
 const bookingForm=document.querySelector('#booking-form');
-bookingForm?.addEventListener('submit',async e=>{
- e.preventDefault();const status=document.querySelector('#booking-status');
- const files=[...bookingForm.querySelectorAll('input[type=file]')].flatMap(i=>[...i.files]);
- if(files.length>3||files.reduce((sum,f)=>sum+f.size,0)>6*1024*1024){status.textContent='Please attach up to 3 images, no more than 6 MB combined.';return}
- if(files.some(f=>!['image/jpeg','image/png'].includes(f.type))){status.textContent='Please use JPG or PNG reference images.';return}
- const endpoint=bookingForm.dataset.endpoint;
- if(!endpoint){status.textContent='Online sending is not connected yet. Please email your request and reference images to alexkastattoo@gmail.com. Nothing has been sent.';return}
- const button=bookingForm.querySelector('button[type=submit]');button.disabled=true;status.textContent='Sending your request…';
- try{const response=await fetch(endpoint,{method:'POST',body:new FormData(bookingForm),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Request failed');const result=await response.json();if(result.success!==true)throw new Error('Unconfirmed delivery');status.textContent='Your booking request has been received. Alex will contact you to discuss your idea.';bookingForm.reset()}catch{status.textContent='Sending could not be confirmed. Please email alexkastattoo@gmail.com before retrying.'}finally{button.disabled=false}
-});
+if(bookingForm){
+ const bookingButton=bookingForm.querySelector('button[type=submit]');
+ const bookingStatus=document.querySelector('#booking-status');
+ let requestId=null,sending=false,submitted=false;
+ bookingForm.addEventListener('input',()=>{if(!sending)requestId=null});
+ const readReference=file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('Image read failed'));reader.onload=()=>resolve({mime:file.type,content:reader.result.split(',')[1]});reader.readAsDataURL(file)});
+ bookingForm.addEventListener('submit',async event=>{
+  event.preventDefault();if(sending||submitted)return;
+  const fields=new FormData(bookingForm);if(fields.get('_honey'))return;
+  const files=Array.from(bookingForm.querySelectorAll('input[type=file]')).flatMap(input=>Array.from(input.files));
+  if(files.length>3||files.some(file=>!['image/jpeg','image/png'].includes(file.type))||files.reduce((total,file)=>total+file.size,0)>6*1024*1024){bookingStatus.textContent='Choose up to 3 JPG or PNG references, up to 6 MB combined.';return}
+  sending=true;const inputs=Array.from(bookingForm.querySelectorAll('input,textarea,button'));inputs.forEach(input=>input.disabled=true);bookingStatus.textContent='Sending your request…';
+  try{
+   requestId ||= crypto.randomUUID();
+   const details=Object.fromEntries(['name','email','idea','placement','size'].map(key=>[key,fields.get(key)]));details.updates=fields.has('available_spots_updates');
+   const response=await fetch('https://cvvaakuvdgayvtrdikfw.supabase.co/rest/v1/rpc/kas_submit_website_request',{method:'POST',headers:{apikey:'sb_publishable_i7YBAMK6L4OTqA3fU8xl3w_-rLVAGwz','Content-Type':'application/json'},body:JSON.stringify({p_id:requestId,p_request:details,p_images:await Promise.all(files.map(readReference))})});
+   if(!response.ok||await response.json()!==requestId)throw new Error('Submission failed');
+   submitted=true;
+   if(typeof gtag==='function')gtag('event','generate_lead',{form:'booking'});
+   if(typeof fbq==='function')fbq('track','Lead');
+   const receipt=document.querySelector('#booking-receipt');document.querySelector('#booking-receipt-reference').textContent='Reference: '+requestId.slice(0,8);
+   bookingForm.reset();bookingForm.hidden=true;receipt.hidden=false;receipt.focus();receipt.scrollIntoView({block:'center'});
+  }catch{bookingStatus.textContent='Could not confirm delivery. Retry, or email alexkastattoo@gmail.com directly.'}
+  finally{sending=false;inputs.forEach(input=>input.disabled=false)}
+ });
+ bookingButton.disabled=false;
+}

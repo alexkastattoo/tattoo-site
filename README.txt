@@ -20,6 +20,14 @@ DESIGN REFRESH: December 17, 2026
 Larger tattoo-led hero, six featured works, uncropped gallery photographs, monochrome palette and fixed mobile booking button.
 Preview: open Alex_Kas_Tattoo_Preview.html in a browser. It embeds all five pages and original photos, and works without a local server. It is a review file, not the deployment entry point.
 
+DESIGN REFRESH: December 17, 2026
+Larger tattoo-led hero, six featured works, uncropped gallery photographs, monochrome palette and fixed mobile booking button.
+Preview: open Alex_Kas_Tattoo_Preview.html in a browser. It embeds all five pages and original photos, and works without a local server. It is a review file, not the deployment entry point.
+
+DESIGN REFRESH: December 17, 2026
+Larger tattoo-led hero, six featured works, uncropped gallery photographs, monochrome palette and fixed mobile booking button.
+Preview: open Alex_Kas_Tattoo_Preview.html in a browser. It embeds all five pages and original photos, and works without a local server. It is a review file, not the deployment entry point.
+
 Pages: Home, About me, Gallery, Aftercare, Contact.
 Language: English. Content and original photographs based on alexkastattoo.ca.
 
@@ -36,9 +44,10 @@ The host must serve directory index.html files for /about/, /gallery/, /aftercar
 No package installation or build is needed.
 
 CONTACT FORM STATUS
-The Contact page now contains the restored fields: name, email, idea, placement, size, three reference uploads (JPG/PNG, 6 MB total), and optional updates checkbox. All public email links and structured-data email use alexkastattoo@gmail.com.
-The original Studio Manager submission endpoint and field mapping are not available. Sending is deliberately not connected: submission displays an explicit not-sent notice and the Gmail fallback. No success is shown and no data is stored or sent in this state.
-To reconnect the existing backend, provide the original script.js or handler and restore its exact field mapping, submission endpoint and response contract. The current generic fetch code is only an integration placeholder, not proof of compatibility.
+The original Studio Manager submission has been restored from the supplied script(1).js: same Supabase RPC endpoint, public browser API key, JSON payload keys, base64 image encoding, opt-in flag and UUID response check.
+Includes 3 JPG/PNG references with 6 MB combined limit, honeypot, duplicate-submit protection, request ID retained for retry, receipt and Gmail fallback.
+Mocked checks passed for success, HTTP failure, mismatched receipt ID and repeated submission. No live request was submitted. Verify actual delivery in Studio Manager after uploading the files to your hosting.
+All contact email links use alexkastattoo@gmail.com.
 Canonical URLs, Open Graph URLs and sitemap still need the final public domain before indexing.
 
 AFTERCARE
