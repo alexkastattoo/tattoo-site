@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alex-kas-tattoo-portfolio.alexanderkas88.chatgpt.site/sitemap.xml
