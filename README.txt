@@ -28,6 +28,14 @@ DESIGN REFRESH: December 17, 2026
 Larger tattoo-led hero, six featured works, uncropped gallery photographs, monochrome palette and fixed mobile booking button.
 Preview: open Alex_Kas_Tattoo_Preview.html in a browser. It embeds all five pages and original photos, and works without a local server. It is a review file, not the deployment entry point.
 
+DESIGN REFRESH: December 17, 2026
+Larger tattoo-led hero, six featured works, uncropped gallery photographs, monochrome palette and fixed mobile booking button.
+Preview: open Alex_Kas_Tattoo_Preview.html in a browser. It embeds all five pages and original photos, and works without a local server. It is a review file, not the deployment entry point.
+
+DESIGN REFRESH: December 17, 2026
+Larger tattoo-led hero, six featured works, uncropped gallery photographs, monochrome palette and fixed mobile booking button.
+Preview: open Alex_Kas_Tattoo_Preview.html in a browser. It embeds all five pages and original photos, and works without a local server. It is a review file, not the deployment entry point.
+
 Pages: Home, About me, Gallery, Aftercare, Contact.
 Language: English. Content and original photographs based on alexkastattoo.ca.
 
@@ -48,7 +56,7 @@ The original Studio Manager submission has been restored from the supplied scrip
 Includes 3 JPG/PNG references with 6 MB combined limit, honeypot, duplicate-submit protection, request ID retained for retry, receipt and Gmail fallback.
 Mocked checks passed for success, HTTP failure, mismatched receipt ID and repeated submission. No live request was submitted. Verify actual delivery in Studio Manager after uploading the files to your hosting.
 All contact email links use alexkastattoo@gmail.com.
-Canonical URLs, Open Graph URLs and sitemap still need the final public domain before indexing.
+Canonical URLs, Open Graph URLs, structured data, robots.txt and sitemap now use https://alexkastattoo.ca. The sitemap lists all five pages. Upload google9873673f034d04c1.html to the site root and keep it there for Google Search Console ownership verification. Sitemap submission remains pending verification.
 
 AFTERCARE
 General instructions reference EADV, Cleveland Clinic and the American Academy of Dermatology. Exact dressing wear times are left to the artist's session-specific instructions. Alex should review the care page against the dressing and products actually used.
