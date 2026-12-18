@@ -29,7 +29,7 @@ if(bookingForm){
    if(typeof fbq==='function')fbq('track','Lead');
    const receipt=document.querySelector('#booking-receipt');document.querySelector('#booking-receipt-reference').textContent='Reference: '+requestId.slice(0,8);
    bookingForm.reset();bookingForm.hidden=true;receipt.hidden=false;receipt.focus();receipt.scrollIntoView({block:'center'});
-  }catch{bookingStatus.textContent='Could not confirm delivery. Retry, or email alexkastattoo@gmail.com directly.'}
+  }catch{bookingStatus.textContent='Could not confirm delivery. Retry, or email info@alexkastattoo.ca directly.'}
   finally{sending=false;inputs.forEach(input=>input.disabled=false)}
  });
  bookingButton.disabled=false;
